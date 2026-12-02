@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto escolar de energía eólica: maqueta, funcionamiento, beneficios, materiales y presupuesto.">
+  <meta name="theme-color" content="#071d2b">
+  <title>Viento que transforma | Proyecto de energía eólica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071d2b;
+      --navy-2: #0d2c3d;
+      --teal: #19b6a4;
+      --mint: #b9f3df;
+      --sky: #eaf7f6;
+      --ink: #173344;
+      --muted: #607987;
+      --paper: #ffffff;
+      --line: #dce9e9;
+      --gold: #f4c66a;
+      --shadow: 0 18px 55px rgba(6, 31, 45, .12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: #f5f9f8;
+      font-family: "DM Sans", sans-serif; line-height: 1.65;
+    }
+    h1,h2,h3,h4 { font-family: "Manrope", sans-serif; line-height: 1.15; margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: absolute; z-index: 5; top: 0; left: 0; width: 100%;
+      border-bottom: 1px solid rgba(255,255,255,.16); color: white;
+    }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: Manrope,sans-serif; font-weight: 800; letter-spacing: -.4px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--teal); color: var(--navy); font-size: 22px; box-shadow: 0 8px 22px #19b6a455;
+    }
+    .brand small { display: block; color: #c5d9df; font: 500 10px "DM Sans",sans-serif; letter-spacing: 1.6px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: 13px; font-weight: 700; color: #e3eff1; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--mint); }
+    .nav-cta { border: 1px solid #ffffff70; padding: 10px 17px; border-radius: 999px; }
+    .menu-btn { display: none; background: transparent; color: white; border: 1px solid #ffffff66; border-radius: 10px; padding: 8px 12px; }
+    .hero {
+      min-height: 740px; display: flex; align-items: center; position: relative; overflow: hidden; color: white;
+      background:
+        linear-gradient(90deg, rgba(4,22,34,.92) 0%, rgba(4,25,38,.76) 47%, rgba(4,25,38,.25) 100%),
+        linear-gradient(0deg, rgba(4,22,34,.45), transparent 55%),
+        url("https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=2200&q=88") center 48%/cover no-repeat;
+    }
+    .hero::after { content:""; position:absolute; width:500px; height:500px; border:1px solid #ffffff20; border-radius:50%; right:-150px; bottom:-260px; box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06; }
+    .hero-content { position: relative; z-index: 1; padding-top: 90px; max-width: 760px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--mint); text-transform: uppercase; letter-spacing: 2.2px; font-size: 11px; font-weight: 800; }
+    .eyebrow::before { content:""; width: 28px; height: 2px; background: var(--teal); }
+    .hero h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -4px; margin: 23px 0 22px; max-width: 780px; }
+    .hero h1 span { color: var(--mint); }
+    .hero p { color: #d4e4e8; max-width: 600px; font-size: 17px; margin: 0 0 32px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 999px; padding: 14px 22px; font-weight: 800; font-size: 13px; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--teal); color: var(--navy); box-shadow: 0 12px 30px #19b6a444; }
+    .btn-outline { color: white; border: 1px solid #ffffff70; }
+    .hero-note { margin-top: 56px; display: flex; gap: 30px; flex-wrap: wrap; color: #c7dce1; font-size: 12px; }
+    .hero-note strong { display: block; font: 800 22px Manrope,sans-serif; color: white; }
+    .hero-note span { display: block; }
+    .intro-strip { background: var(--navy); color: white; }
+    .strip-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .strip-item { padding: 25px 28px; display: flex; align-items: center; gap: 15px; border-right: 1px solid #ffffff18; }
+    .strip-item:last-child { border: 0; }
+    .strip-icon { width: 43px; height: 43px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; background: #ffffff12; color: var(--mint); font-size: 21px; }
+    .strip-item strong { display: block; font: 800 14px Manrope,sans-serif; }
+    .strip-item small { color: #a9c2ca; font-size: 11px; }
+    section { padding: 100px 0; }
+    .section-head { max-width: 690px; margin-bottom: 42px; }
+    .kicker { color: #0c9e91; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 800; margin-bottom: 13px; }
+    .section-head h2 { color: var(--navy); font-size: clamp(32px,4vw,48px); letter-spacing: -1.8px; margin-bottom: 15px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 15px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; align-items: center; }
+    .about-image { position: relative; min-height: 480px; border-radius: 28px; overflow: hidden; background: url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85") center/cover; box-shadow: var(--shadow); }
+    .about-image::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#061e2b88,transparent 60%); }
+    .image-label { position:absolute; z-index:1; bottom:25px; left:28px; color:white; }
+    .image-label strong { display:block; font:800 21px Manrope,sans-serif; }
+    .image-label span { font-size:12px; color:#d7e8e8; }
+    .about-copy h2 { font-size: clamp(32px,4vw,45px); letter-spacing:-1.5px; color:var(--navy); margin:12px 0 20px; }
+    .about-copy p { color:var(--muted); font-size:15px; }
+    .check-list { list-style:none; padding:0; margin:25px 0 0; display:grid; gap:13px; }
+    .check-list li { display:flex; gap:12px; align-items:flex-start; font-size:14px; font-weight:600; }
+    .check { width:23px; height:23px; border-radius:50%; display:grid; place-items:center; background:#d9f5eb; color:#087d70; flex:0 0 auto; font-size:12px; }
+    .soft-section { background: var(--sky); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .info-card { background:white; padding:29px; border:1px solid #e1eeee; border-radius:var(--radius); box-shadow:0 8px 30px #0a39400a; transition:transform .25s,box-shadow .25s; }
+    .info-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); }
+    .card-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:16px; background:#e0f7f0; color:#078c80; font-size:24px; margin-bottom:23px; }
+    .info-card h3 { font-size:19px; color:var(--navy); margin-bottom:10px; }
+    .info-card p { color:var(--muted); font-size:13px; margin:0; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; counter-reset:steps; }
+    .process { position:relative; padding:25px 22px; background:white; border:1px solid var(--line); border-radius:18px; }
+    .process::before { counter-increment:steps; content:"0" counter(steps); display:block; font:800 28px Manrope,sans-serif; color:var(--teal); margin-bottom:22px; }
+    .process h3 { font-size:16px; margin-bottom:8px; color:var(--navy); }
+    .process p { color:var(--muted); font-size:12px; margin:0; }
+    .model-section { background:var(--navy); color:white; overflow:hidden; }
+    .model-section .section-head h2 { color:white; }
+    .model-section .section-head p { color:#b4cbd1; }
+    .model-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center; }
+    .model-photo { min-height:440px; border-radius:25px; background:linear-gradient(0deg,#061e2b55,#061e2b00),url("https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1300&q=85") center/cover; border:1px solid #ffffff20; }
+    .model-points { display:grid; gap:19px; }
+    .model-point { display:flex; gap:15px; padding-bottom:18px; border-bottom:1px solid #ffffff20; }
+    .model-point:last-child { border:0; }
+    .model-point .num { color:var(--mint); font:800 15px Manrope,sans-serif; }
+    .model-point h3 { font-size:16px; margin-bottom:5px; }
+    .model-point p { color:#b4cbd1; font-size:13px; margin:0; }
+    .budget-wrap { overflow-x:auto; border-radius:18px; box-shadow:var(--shadow); border:1px solid var(--line); background:white; }
+    table { width:100%; border-collapse:collapse; min-width:600px; }
+    th { background:var(--navy); color:white; text-align:left; font:700 12px Manrope,sans-serif; letter-spacing:.4px; padding:17px 20px; }
+    td { padding:15px 20px; border-bottom:1px solid #e8eeee; font-size:13px; color:#45606c; }
+    tbody tr:last-child td { border:0; }
+    tbody tr:hover { background:#f4fbf9; }
+    td:last-child, th:last-child { text-align:right; }
+    .total-row td { background:#e8f8f2; color:var(--navy); font-weight:800; font-size:14px; }
+    .budget-note { display:flex; gap:10px; align-items:flex-start; margin-top:17px; color:#758c95; font-size:12px; }
+    .budget-note b { color:#0b8c7d; }
+    .benefit-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .benefit { display:flex; gap:17px; background:white; border-radius:18px; padding:23px; border:1px solid var(--line); }
+    .benefit .card-icon { margin:0; flex:0 0 auto; width:47px; height:47px; }
+    .benefit h3 { font-size:16px; margin:2px 0 6px; }
+    .benefit p { color:var(--muted); font-size:12px; margin:0; }
+    .gallery-grid { display:grid; grid-template-columns:1.2fr .8fr .8fr; grid-template-rows:190px 190px; gap:14px; }
+    .gallery-item { border-radius:17px; overflow:hidden; position:relative; background-size:cover; background-position:center; }
+    .gallery-item:first-child { grid-row:span 2; background-image:url("https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=85"); }
+    .gallery-item:nth-child(2) { background-image:url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85"); }
+    .gallery-item:nth-child(3) { background-image:url("https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"); }
+    .gallery-item:nth-child(4) { background-image:url("https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85"); }
+    .gallery-item:nth-child(5) { background-image:url("https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=85"); }
+    .gallery-item::after { content:""; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,#061e2bbb); }
+    .gallery-item span { position:absolute; z-index:1; bottom:15px; left:17px; color:white; font-size:12px; font-weight:700; }
+    .cta { padding:75px 0; background:linear-gradient(115deg,#0a3444,#0b766e); color:white; }
+    .cta-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .cta h2 { font-size:clamp(28px,4vw,42px); letter-spacing:-1.4px; max-width:650px; }
+    .cta p { color:#c5e4e1; font-size:14px; margin:12px 0 0; }
+    .cta .btn { background:var(--mint); color:var(--navy); white-space:nowrap; }
+    footer { background:#061923; color:#a9c0c8; padding:34px 0; font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .footer-brand { color:white; font:800 14px Manrope,sans-serif; }
+    .footer-brand span { color:var(--teal); }
+    .back-top { color:var(--mint); font-weight:700; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s,transform .7s; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (max-width:850px) {
+      .nav-links { display:none; position:absolute; top:72px; left:20px; right:20px; padding:20px; border-radius:16px; background:#082434; flex-direction:column; align-items:stretch; gap:15px; box-shadow:var(--shadow); }
+      .nav-links.open { display:flex; }
+      .menu-btn { display:block; }
+      .hero { min-height:690px; }
+      .about-grid,.model-grid { grid-template-columns:1fr; gap:35px; }
+      .about-image { min-height:370px; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .process-grid { grid-template-columns:repeat(2,1fr); }
+      .model-photo { min-height:330px; }
+      .strip-grid { grid-template-columns:1fr; }
+      .strip-item { border-right:0; border-bottom:1px solid #ffffff18; }
+    }
+    @media (max-width:560px) {
+      .container { width:min(100% - 30px,1160px); }
+      .hero { min-height:700px; background-position:58% center; }
+      .hero h1 { letter-spacing:-2.5px; }
+      .hero p { font-size:15px; }
+      section { padding:72px 0; }
+      .cards,.process-grid,.benefit-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:170px 140px 140px; }
+      .gallery-item:first-child { grid-column:span 2; grid-row:auto; }
+      .cta-inner,.footer-inner { align-items:flex-start; flex-direction:column; }
+      .hero-note { gap:20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">↗</span>
+        <span>SEGUNDO DE BACHILLERATO TÉCNICO:<small>Energía eólica</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#proyecto">El proyecto</a>
+        <a href="#funcionamiento">Funcionamiento</a>
+        <a href="#maqueta">La maqueta</a>
+        <a href="#presupuesto">Presupuesto</a>
+        <a href="#beneficios">Beneficios</a>
+        <a class="nav-cta" href="#galeria">Galería ↗</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="eyebrow">Energía limpia · Futuro sostenible</div>
+        <h1>El viento puede<br>mover el <span>futuro.</span></h1>
+        <p>Un proyecto escolar que explora cómo la fuerza del viento puede convertirse en electricidad y demuestra, a través de una maqueta, el valor de las energías renovables.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proyecto">Conoce el proyecto <span>→</span></a>
+          <a class="btn btn-outline" href="#presupuesto">Ver materiales y costos</a>
+        </div>
+        <div class="hero-note">
+          <div><strong>100%</strong><span>Inspirado en energía renovable</span></div>
+          <div><strong>1 maqueta</strong><span>Aprendizaje práctico</span></div>
+          <div><strong>Un propósito</strong><span>Construir conciencia ambiental</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="container strip-grid">
+        <div class="strip-item"><span class="strip-icon">♻</span><div><strong>Recurso renovable</strong><small>El viento se repone de forma natural</small></div></div>
+        <div class="strip-item"><span class="strip-icon">⚡</span><div><strong>Electricidad más limpia</strong><small>Durante su operación no quema combustible</small></div></div>
+        <div class="strip-item"><span class="strip-icon">🌎</span><div><strong>Compromiso ambiental</strong><small>Innovación para un futuro sostenible</small></div></div>
+      </div>
+    </div>
+
+    <section id="proyecto">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <div class="image-label"><strong>La fuerza invisible del viento</strong><span>Una fuente de energía que podemos aprovechar</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <div class="kicker">01 / Conoce la idea</div>
+          <h2>¿Por qué es importante la energía eólica?</h2>
+          <p>La energía eólica se obtiene al aprovechar el movimiento del aire. Los aerogeneradores transforman la energía cinética del viento en energía mecánica y, mediante un generador, en energía eléctrica.</p>
+          <p>Estudiarla nos permite comprender alternativas a los combustibles fósiles, valorar los recursos naturales y reconocer que la transición energética necesita tecnología, planificación y responsabilidad.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span> Aprovecha un recurso natural y renovable.</li>
+            <li><span class="check">✓</span> Puede contribuir a diversificar la matriz energética.</li>
+            <li><span class="check">✓</span> Promueve la investigación y la innovación tecnológica.</li>
+            <li><span class="check">✓</span> Nos invita a participar en el cuidado del ambiente.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="caracteristicas">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">02 / Aspectos principales</div>
+          <h2>Características de la energía eólica</h2>
+          <p>Una tecnología que transforma un fenómeno natural en un recurso útil. Estas son algunas de sus características más importantes.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card reveal"><div class="card-icon">🌬</div><h3>Fuente renovable</h3><p>Utiliza el viento, un recurso natural que se genera continuamente por procesos atmosféricos.</p></article>
+          <article class="info-card reveal"><div class="card-icon">⚙</div><h3>Tecnología de conversión</h3><p>Las aspas capturan la energía del viento y hacen girar un rotor conectado a un generador.</p></article>
+          <article class="info-card reveal"><div class="card-icon">📍</div><h3>Depende del lugar</h3><p>Su rendimiento varía según la velocidad del viento, el relieve y las condiciones del sitio.</p></article>
+          <article class="info-card reveal"><div class="card-icon">🔋</div><h3>Puede complementarse</h3><p>La electricidad producida puede integrarse a redes eléctricas o combinarse con sistemas de almacenamiento.</p></article>
+          <article class="info-card reveal"><div class="card-icon">🌱</div><h3>Bajas emisiones operativas</h3><p>No necesita quemar combustibles para generar electricidad durante su funcionamiento.</p></article>
+          <article class="info-card reveal"><div class="card-icon">🛠</div><h3>Requiere planificación</h3><p>Su instalación debe considerar mantenimiento, fauna, paisaje, ruido y participación comunitaria.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="funcionamiento">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">03 / De viento a electricidad</div>
+          <h2>¿Cómo funciona un aerogenerador?</h2>
+          <p>El proceso puede explicarse en cuatro etapas sencillas. En la maqueta se representa este principio de transformación energética.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process reveal"><h3>El viento mueve las aspas</h3><p>El aire en movimiento ejerce fuerza sobre las palas y provoca el giro del rotor.</p></article>
+          <article class="process reveal"><h3>Gira el eje</h3><p>El movimiento del rotor se transmite mediante un eje hacia el sistema de generación.</p></article>
+          <article class="process reveal"><h3>Se genera electricidad</h3><p>El generador convierte la energía mecánica de rotación en energía eléctrica.</p></article>
+          <article class="process reveal"><h3>Se utiliza la energía</h3><p>La electricidad puede alimentar una carga, almacenarse o enviarse a una red, según el sistema.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="model-section" id="maqueta">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">04 / Aprender construyendo</div>
+          <h2>Nuestra maqueta: una idea en movimiento</h2>
+          <p>La maqueta escolar representa los componentes esenciales de un sistema eólico a pequeña escala. Sustituye las imágenes de referencia por fotografías reales de tu construcción.</p>
+        </div>
+        <div class="model-grid">
+          <div style="background-color: wheat;"><model-viewer src="./imagenes/free_1975_porsche_911_930_turbo.glb" camera-controls auto-rotate></model-viewer>
+          <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script></div>
+          <div class="model-points">
+            <div class="model-point reveal"><span class="num">01</span><div><h3>Palas o aspas</h3><p>Captan la energía del viento y hacen girar el rotor. Su forma y orientación influyen en el movimiento.</p></div></div>
+            <div class="model-point reveal"><span class="num">02</span><div><h3>Torre o soporte</h3><p>Mantiene elevado el conjunto para representar la estructura que sostiene el aerogenerador.</p></div></div>
+            <div class="model-point reveal"><span class="num">03</span><div><h3>Motor o generador</h3><p>En una maqueta funcional, un pequeño motor DC puede actuar como generador cuando se hace girar su eje.</p></div></div>
+            <div class="model-point reveal"><span class="num">04</span><div><h3>Circuito y carga</h3><p>Los cables conducen la energía hacia un LED u otra carga pequeña para demostrar el resultado.</p></div></div>
+            <div class="model-point reveal"><span class="num">05</span><div><h3>Base y entorno</h3><p>Da estabilidad a la estructura y permite representar el entorno donde se instalaría un aerogenerador.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="presupuesto">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">05 / Recursos del proyecto</div>
+          <h2>Presupuesto y materiales utilizados</h2>
+          <p>La siguiente tabla es un ejemplo de organización. Reemplaza los materiales, cantidades y valores con los datos reales de tu equipo y conserva los comprobantes cuando sea posible.</p>
+        </div>
+        <div class="budget-wrap reveal">
+          <table>
+            <thead><tr><th>Material / recurso</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead>
+            <tbody>
+              <tr><td>Motor DC pequeño (uso como generador)</td><td>1</td><td>$ 3,00</td><td>$ 3,00</td></tr>
+              <tr><td>LED de bajo consumo</td><td>2</td><td>$ 0,25</td><td>$ 0,50</td></tr>
+              <tr><td>Cables conductores</td><td>1 juego</td><td>$ 1,50</td><td>$ 1,50</td></tr>
+              <tr><td>Material para aspas y rotor</td><td>1 juego</td><td>$ 2,00</td><td>$ 2,00</td></tr>
+              <tr><td>Material para torre y base</td><td>1 juego</td><td>$ 3,50</td><td>$ 3,50</td></tr>
+              <tr><td>Silicona / adhesivo y consumibles</td><td>1 juego</td><td>$ 2,00</td><td>$ 2,00</td></tr>
+              <tr><td>Decoración y señalética</td><td>1 juego</td><td>$ 1,50</td><td>$ 1,50</td></tr>
+              <tr class="total-row"><td colspan="3">TOTAL REFERENCIAL</td><td>$ 14,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="budget-note"><span>ⓘ</span><span><b>Importante:</b> valores ilustrativos en dólares estadounidenses (USD), no corresponden a una cotización real. Si reutilizaste materiales, puedes registrarlos como aporte o costo $0,00 y explicarlo en las observaciones.</span></div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">06 / Impacto positivo</div>
+          <h2>Beneficios y desafíos</h2>
+          <p>La energía eólica ofrece oportunidades importantes, pero también requiere decisiones responsables para reducir sus posibles impactos.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit reveal"><div class="card-icon">🌍</div><div><h3>Menor contaminación del aire</h3><p>Durante la generación no se queman combustibles, por lo que no se producen emisiones directas de gases de combustión.</p></div></article>
+          <article class="benefit reveal"><div class="card-icon">♻</div><div><h3>Uso de recursos renovables</h3><p>Permite aprovechar el viento y reducir la dependencia de fuentes energéticas no renovables.</p></div></article>
+          <article class="benefit reveal"><div class="card-icon">👷</div><div><h3>Oportunidades de desarrollo</h3><p>Su cadena de instalación, operación y mantenimiento puede generar empleo y capacidades técnicas.</p></div></article>
+          <article class="benefit reveal"><div class="card-icon">🧭</div><div><h3>Retos que deben gestionarse</h3><p>Es necesario evaluar la variabilidad del viento, el impacto visual, el ruido y los posibles efectos sobre aves y murciélagos.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">07 / Inspiración visual</div>
+          <h2>El poder del viento en imágenes</h2>
+          <p>Galería ilustrativa sobre energía eólica y energías renovables. Agrega aquí fotografías del proceso de construcción, pruebas y presentación de tu maqueta.</p>
+        </div>
+        <div class="gallery-grid reveal">
+          <div class="gallery-item"><span>Parques eólicos</span></div>
+          <div class="gallery-item"><span>Energía del sol</span></div>
+          <div class="gallery-item"><span>Tecnología limpia</span></div>
+          <div class="gallery-item"><span>Innovación energética</span></div>
+          <div class="gallery-item"><span>Un futuro sostenible</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div><h2>El cambio también comienza con pequeñas ideas.</h2><p>Comprender las energías renovables hoy nos ayuda a tomar mejores decisiones para el mañana.</p></div>
+        <a class="btn" href="#inicio">Volver al inicio ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">VIENTO <span>QUE TRANSFORMA</span></div><div>Proyecto escolar de energía eólica · 2026</div></div>
+      <div>Elaborado por: <strong>[Nombre del estudiante / equipo]</strong></div>
+      <a class="back-top" href="#inicio">Ir arriba ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
